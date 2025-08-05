@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Superclássico: Pesquisa Escolar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Paleta de Cores */
+        :root {
+            --light-bg-color: #f0f2f5;
+            --light-container-bg: #ffffff;
+            --light-text-color: #343a40;
+            --light-border-color: #e9ecef;
+            --light-tab-bg: #f8f9fa;
+            --light-tab-hover-bg: #e2e6ea;
+            --primary-color: #0056b3;
+            
+            --dark-bg-color: #1a1a1a;
+            --dark-container-bg: #2d2d2d;
+            --dark-text-color: #e0e0e0;
+            --dark-border-color: #4a4a4a;
+            --dark-tab-bg: #3c3c3c;
+            --dark-tab-hover-bg: #4f4f4f;
+            --dark-primary-color: #6a9ac6;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--light-bg-color);
+            color: var(--light-text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 1rem;
+            transition: background-color 0.6s ease, color 0.6s ease;
+        }
+
+        body.dark-theme {
+            background-color: var(--dark-bg-color);
+            color: var(--dark-text-color);
+        }
+
+        .container {
+            background-color: var(--light-container-bg);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
+            max-width: 1100px;
+            margin: auto;
+            transition: background-color 0.6s ease, box-shadow 0.6s ease;
+            min-height: 70vh;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body.dark-theme .container {
+            background-color: var(--dark-container-bg);
+            box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.4);
+        }
+
+        .header-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .lang-switcher, .theme-switcher {
+            display: flex;
+            gap: 0.5rem;
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .lang-switcher button, .theme-switcher button {
+            background-color: var(--light-tab-bg);
+            border: 1px solid var(--light-border-color);
+            color: var(--light-text-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 1.5rem;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        .lang-switcher button.active,
+        .lang-switcher button:hover,
+        .theme-switcher button:hover {
+            background-color: var(--light-tab-hover-bg);
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-theme .lang-switcher button, 
+        body.dark-theme .theme-switcher button {
+            background-color: var(--dark-tab-bg);
+            border-color: var(--dark-border-color);
+            color: var(--dark-text-color);
+        }
+        
+        body.dark-theme .lang-switcher button.active,
+        body.dark-theme .lang-switcher button:hover,
+        body.dark-theme .theme-switcher button:hover {
+            background-color: var(--dark-tab-hover-bg);
+        }
+        
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            border-bottom: 3px solid var(--light-border-color);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            transition: color 0.6s ease, border-color 0.6s ease;
+            letter-spacing: 0.5px;
+        }
+        
+        body.dark-theme h1 {
+            color: var(--dark-primary-color);
+            border-bottom-color: var(--dark-border-color);
+        }
+
+        .tabs-content-wrapper {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 0;
+            gap: 0.3rem;
+        }
+
+        .tabs input[type="radio"] {
+            display: none;
+        }
+
+        .tabs label {
+            padding: 0.8rem 1rem;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            border: 2px solid var(--light-border-color);
+            border-bottom: none;
+            border-radius: 0.5rem 0.5rem 0 0;
+            transition: all 0.3s ease;
+            color: var(--light-text-color);
+            background-color: var(--light-tab-bg);
+            text-align: center;
+            min-width: 80px;
+        }
+
+        body.dark-theme .tabs label {
+            border-color: var(--dark-border-color);
+            background-color: var(--dark-tab-bg);
+            color: var(--dark-text-color);
+        }
+        
+        .tabs label:hover {
+            background-color: var(--light-tab-hover-bg);
+        }
+
+        body.dark-theme .tabs label:hover {
+            background-color: var(--dark-tab-hover-bg);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 1.5rem;
+            border: 2px solid var(--light-border-color);
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+            border-radius: 0 0 0.5rem 0.5rem;
+            background-color: var(--light-container-bg);
+            transition: background-color 0.6s ease, border-color 0.6s ease;
+            flex-grow: 1;
+            margin-top: -2px; /* A mágica para o encaixe */
+        }
+
+        body.dark-theme .tab-content {
+            border-color: var(--dark-border-color);
+            background-color: var(--dark-container-bg);
+        }
+
+        #tab1:checked ~ .content1,
+        #tab2:checked ~ .content2,
+        #tab3:checked ~ .content3,
+        #tab4:checked ~ .content4,
+        #tab5:checked ~ .content5,
+        #tab6:checked ~ .content6 {
+            display: block;
+        }
+
+        #tab1:checked ~ .labels label[for="tab1"],
+        #tab2:checked ~ .labels label[for="tab2"],
+        #tab3:checked ~ .labels label[for="tab3"],
+        #tab4:checked ~ .labels label[for="tab4"],
+        #tab5:checked ~ .labels label[for="tab5"],
+        #tab6:checked ~ .labels label[for="tab6"] {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+            border-bottom: none;
+            
+        }
+        body.dark-theme #tab1:checked ~ .labels label[for="tab1"],
+        body.dark-theme #tab2:checked ~ .labels label[for="tab2"],
+        body.dark-theme #tab3:checked ~ .labels label[for="tab3"],
+        body.dark-theme #tab4:checked ~ .labels label[for="tab4"],
+        body.dark-theme #tab5:checked ~ .labels label[for="tab5"],
+        body.dark-theme #tab6:checked ~ .labels label[for="tab6"] {
+            background-color: var(--dark-primary-color);
+            border-color: var(--dark-primary-color);
+        }
+
+        p {
+            font-size: 1rem;
+            text-align: justify;
+            margin-bottom: 1rem;
+        }
+
+        .destaque {
+            color: var(--primary-color);
+            font-weight: bold;
+            transition: color 0.6s ease;
+        }
+        
+        body.dark-theme .destaque {
+            color: var(--dark-primary-color);
+        }
+
+        .tab-content ul {
+            padding-left: 1.5rem;
+            list-style-type: '⚽️ ';
+        }
+
+        .tab-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Media Queries para telas maiores (desktop) */
+        @media screen and (min-width: 768px) {
+            body {
+                padding: 2.5rem;
+            }
+            
+            .header-controls {
+                flex-wrap: nowrap;
+                justify-content: space-between;
+                gap: 2rem;
+            }
+
+            .lang-switcher, .theme-switcher {
+                width: auto;
+                justify-content: flex-start;
+            }
+
+            .lang-switcher button, .theme-switcher button {
+                padding: 0.625rem 1.25rem;
+                font-size: 1rem;
+            }
+
+            h1 {
+                font-size: 3.2rem;
+            }
+
+            .tabs label {
+                padding: 1rem 1.5rem;
+                font-size: 1.1rem;
+                min-width: 140px;
+            }
+
+            p {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Adicionando as suas solicitações */
+        /* Media Query para telas menores (celular) */
+        @media screen and (max-width: 767px) {
+            .header-controls {
+                flex-direction: column; /* Coloca os botões de idioma e tema em uma coluna */
+                gap: 1rem; /* Aumenta a distância vertical entre eles */
+            }
+            
+            .tabs .labels {
+                display: flex;
+                flex-direction: column; /* Coloca os labels das abas em uma coluna */
+                gap: 0.5rem; /* Adiciona um espaço entre os labels */
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-controls">
+        <div class="lang-switcher">
+            <button id="lang-pt-br" class="active">🇧🇷 PT-BR</button>
+            <button id="lang-es">🇦🇷 ES</button>
+        </div>
+        <div class="theme-switcher">
+            <button id="theme-toggle">Modo Escuro 🌙</button>
+        </div>
+    </div>
+
+    <h1 id="main-title">O Superclássico: Pesquisa Escolar</h1>
+
+    <div class="tabs-content-wrapper">
+        <div class="tabs">
+            <input type="radio" name="tabs" id="tab1" checked>
+            <input type="radio" name="tabs" id="tab2">
+            <input type="radio" name="tabs" id="tab3">
+            <input type="radio" name="tabs" id="tab4">
+            <input type="radio" name="tabs" id="tab5">
+            <input type="radio" name="tabs" id="tab6">
+            
+            <div class="labels">
+                <label for="tab1" id="label1">Origens 🗺️</label>
+                <label for="tab2" id="label2">História 📜</label>
+                <label for="tab3" id="label3">Paixão ❤️‍🔥</label>
+                <label for="tab4" id="label4">Jogadores ⚽</label>
+                <label for="tab5" id="label5">Momentos ✨</label>
+                <label for="tab6" id="label6">Cultura 🇦🇷</label>
+            </div>
+
+            <div class="tab-content content1">
+                <p id="content1-text">A rivalidade entre o <span class="destaque">Club Atlético Boca Juniors</span> e o <span class="destaque">Club Atlético River Plate</span>, conhecida como o **"Superclássico"**, nasceu no bairro de La Boca. Ambos os clubes disputavam a hegemonia local. Com o tempo, o River se mudou para um bairro mais nobre, o que adicionou uma dimensão social à rivalidade. O Boca Juniors tornou-se o time "do povo", enquanto o River Plate foi apelidado de "Los Millonarios".</p>
+            </div>
+            
+            <div class="tab-content content2">
+                <p id="content2-text">O Boca Juniors foi fundado em 1905 por jovens italianos, tornando-se o "time do povo". Já o River Plate, fundado em 1901, ganhou o apelido de "Los Millonarios" após comprar um jogador por um valor recorde em 1930. Essa distinção histórica de classes sociais se tornou parte fundamental da rivalidade.</p>
+            </div>
+            
+            <div class="tab-content content3">
+                <p id="content3-text">Os estádios são templos de paixão. A <span class="destaque">Bombonera</span> do Boca Juniors é famosa por seu design que intensifica o som dos cánticos da torcida, criando um ambiente único. Já o <span class="destaque">Estadio Monumental</span> do River Plate, o maior da Argentina, acolhe uma multidão que se entrega por completo ao seu time. O apoio das torcidas é a alma de cada Superclássico.</p>
+            </div>
+            
+            <div class="tab-content content4">
+                <p id="content4-text">Grandes nomes do futebol vestiram as camisas dos dois clubes. Entre os jogadores lendários do <span class="destaque">Boca Juniors</span>, destacam-se **Diego Maradona** e **Juan Román Riquelme**. Já no <span class="destaque">River Plate</span>, a história foi marcada por **Ángel Labruna** e **Enzo Francescoli**. Esses craques se tornaram ídolos eternos e símbolos da paixão de suas torcidas.</p>
+            </div>
+
+            <div class="tab-content content5">
+                <p id="content5-text">Ao longo da história, os dois gigantes argentinos nos proporcionaram confrontos inesquecíveis. A rivalidade transcendeu as fronteiras, chegando a finais da **Copa Libertadores**, como a histórica de 2018. Esses jogos não são apenas por pontos ou um troféu, são batalhas pelo orgulho e supremacia no futebol argentino, deixando uma marca inesquecível na memória dos torcedores.</p>
+            </div>
+
+            <div class="tab-content content6">
+                <p id="content6-text">A rivalidade do Superclássico vai muito além das quatro linhas. Ela está enraizada na cultura argentina, sendo tema de filmes, músicas e até mesmo do folclore local. As duas torcidas se vangloriam de suas conquistas e provocam a equipe rival em uma disputa que nunca tem fim, vivendo intensamente o amor pelos seus clubes.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const themeToggleButton = document.getElementById('theme-toggle');
+    const langPtBrButton = document.getElementById('lang-pt-br');
+    const langEsButton = document.getElementById('lang-es');
+    const body = document.body;
+
+    const mainTitle = document.getElementById('main-title');
+    const tabLabels = {
+        pt: [
+            document.getElementById('label1'),
+            document.getElementById('label2'),
+            document.getElementById('label3'),
+            document.getElementById('label4'),
+            document.getElementById('label5'),
+            document.getElementById('label6')
+        ]
+    };
+    
+    const contentTexts = {
+        pt: [
+            document.getElementById('content1-text'),
+            document.getElementById('content2-text'),
+            document.getElementById('content3-text'),
+            document.getElementById('content4-text'),
+            document.getElementById('content5-text'),
+            document.getElementById('content6-text')
+        ],
+        es: [
+            'La rivalidad entre el <span class="destaque">Club Atlético Boca Juniors</span> y el <span class="destaque">Club Atlético River Plate</span>, conocida como el **"Superclásico"**, nació en el barrio de La Boca. Ambos clubes se disputaban la hegemonía local. Con el tiempo, River se mudó a un barrio más acomodado, lo que añadió una dimensión social a la rivalidad. Boca Juniors se convirtió en el equipo "del pueblo", mientras que a River Plate se le conoció como "Los Millonarios".',
+            'Boca Juniors fue fundado en 1905 por jóvenes italianos, convirtiéndose en el "equipo del pueblo". Por otro lado, River Plate, fundado en 1901, obtuvo el apodo de "Los Millonarios" tras comprar a un jugador por un valor récord en 1930. Esta distinción histórica de clases sociales se convirtió en una parte fundamental de la rivalidad.',
+            'Los estadios son templos de pasión. La <span class="destaque">Bombonera</span> de Boca Juniors es famosa por su diseño que intensifica el sonido de los cánticos de la hinchada, creando un ambiente único. Por otro lado, el <span class="destaque">Estadio Monumental</span> de River Plate, el más grande de Argentina, acoge a una multitud que se entrega por completo a su equipo. El aliento de las aficiones es el alma de cada Superclásico.',
+            'Grandes nombres del fútbol vistieron las camisetas de ambos clubes. Entre los jugadores legendarios de <span class="destaque">Boca Juniors</span> destacan **Diego Maradona** y **Juan Román Riquelme**. Por otro lado, la historia de <span class="destaque">River Plate</span> fue marcada por **Ángel Labruna** y **Enzo Francescoli**. Estos cracks se convirtieron en ídolos eternos y símbolos de la pasión de sus aficiones.',
+            'A lo largo de su historia, los dos gigantes argentinos han protagonizado encuentros inolvidables. La rivalidad ha trascendido las fronteras, llegando a finales de la **Copa Libertadores**, como la histórica de 2018. Estos enfrentamientos no son solo por puntos o un trofeo, son batallas por el orgullo y la supremacia en el fútbol argentino, dejando una marca imborrable en la memoria de los aficionados.',
+            'La rivalidad del Superclásico va mucho más allá de las cuatro líneas. Está enraizada en la cultura argentina, siendo tema de películas, canciones e incluso del folclore local. Las dos aficiones se jactan de sus logros y provocan al equipo rival en una disputa que nunca termina, viviendo intensamente el amor por sus clubes.'
+        ]
+    };
+
+    const titles = {
+        pt: 'O Superclássico: Pesquisa Escolar',
+        es: 'El Superclásico: Investigación Escolar'
+    };
+    
+    const labelTexts = {
+        pt: ['Origens 🗺️', 'História 📜', 'Paixão ❤️‍🔥', 'Jogadores ⚽', 'Momentos ✨', 'Cultura 🇦🇷'],
+        es: ['Orígenes 🗺️', 'Historia 📜', 'Pasión ❤️‍🔥', 'Jugadores ⚽', 'Momentos ✨', 'Cultura 🇦🇷']
+    };
+
+    function switchTheme() {
+        body.classList.toggle('dark-theme');
+        themeToggleButton.textContent = body.classList.contains('dark-theme') ? 'Modo Claro ☀️' : 'Modo Escuro 🌙';
+    }
+
+    function switchLanguage(lang) {
+        if (lang === 'pt-br') {
+            mainTitle.textContent = titles.pt;
+            document.title = titles.pt;
+            langPtBrButton.classList.add('active');
+            langEsButton.classList.remove('active');
+            for(let i = 0; i < tabLabels.pt.length; i++){
+                tabLabels.pt[i].innerHTML = labelTexts.pt[i];
+                contentTexts.pt[i].innerHTML = contentTexts.pt[i].getAttribute('data-original-content');
+            }
+        } else if (lang === 'es') {
+            mainTitle.textContent = titles.es;
+            document.title = titles.es;
+            langEsButton.classList.add('active');
+            langPtBrButton.classList.remove('active');
+            for(let i = 0; i < tabLabels.pt.length; i++){
+                tabLabels.pt[i].innerHTML = labelTexts.es[i];
+                contentTexts.pt[i].innerHTML = contentTexts.es[i];
+            }
+        }
+    }
+    
+    document.querySelectorAll('[id^="content"][id$="-text"]').forEach(el => {
+        el.setAttribute('data-original-content', el.innerHTML);
+    });
+
+    themeToggleButton.addEventListener('click', switchTheme);
+    langPtBrButton.addEventListener('click', () => switchLanguage('pt-br'));
+    langEsButton.addEventListener('click', () => switchLanguage('es'));
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      switchLanguage('pt-br');
+    });
+
+</script>
+
+</body>
+</html>
